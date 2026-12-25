@@ -1,26 +1,24 @@
 {
   "app": "sahl",
   "title": "سَهْل",
-  "version": "1.4.0",
-  "date": "2026-12-25T15:13:43Z",
+  "version": "1.4.1",
+  "date": "2026-12-25T21:08:32Z",
   "notes": {
     "ar": [
-      "أول إصدار عام من «سَهْل»",
-      "تحديثات المحتوى بتوصل تلقائياً من غير تنزيل البرنامج",
-      "بحث ذكي بالتشكيل ومن غيره"
+      "كلمات البحث بتظهر متعلّم عليها جوه النتايج، بالتشكيل ومن غيره",
+      "الشرح بيتفتح لوحده لو فيه الكلمة اللي بتدور عليها"
     ],
     "en": [
-      "First public release of Sahl",
-      "Content updates arrive automatically",
-      "Search works with or without tashkeel"
+      "Searched words are highlighted in the results, with or without tashkeel",
+      "Notes open by themselves when they contain the searched word"
     ]
   },
   "windows": {
-    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.0/Sahl-Setup-1.4.0.exe",
-    "sha256": "9d769c2c546ec2ccd1d41dbf4acef8ddacd5f726e8b28e7740219583c3ce8191"
+    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.1/Sahl-Setup-1.4.1.exe",
+    "sha256": "0fb732447bf36c6b1ab6c5ea4456adf42ee88906b2750fb7c6d68954ec968bfd"
   },
   "android": {
-    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.0/Sahl-Android-1.4.0.apk",
-    "sha256": "1cc2314b9c031108b8e9c7fdebc2c1e1c4eee926431b4e423bcf343794eadbe1"
+    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.1/Sahl-Android-1.4.1.apk",
+    "sha256": "823586d1582d418f5395d319a74aa165fbbed31afad0a581b43d029603bee16b"
   }
 }
