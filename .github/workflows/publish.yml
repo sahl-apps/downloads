@@ -35,7 +35,15 @@ jobs:
           jq -r '.notes.ar | map("• " + .) | join("\n")' incoming/release.json > notes.md
           gh release delete "$A-v$V" -y --cleanup-tag 2>/dev/null || true
           gh release create "$A-v$V" out/* --title "$(jq -r .title incoming/release.json) $V" --notes-file notes.md --latest=false --target main
+      - name: Dry run only — remove the test release
+        if: ${{ hashFiles('incoming/DRY_RUN') != '' }}
+        env: { GH_TOKEN: '${{ github.token }}', A: '${{ steps.files.outputs.app }}', V: '${{ steps.files.outputs.version }}', B: '${{ github.ref_name }}' }
+        run: |
+          gh release view "$A-v$V" --json assets -q '.assets[].name'
+          gh release delete "$A-v$V" -y --cleanup-tag
+          git push origin --delete "$B"
       - name: Point the apps to the new version
+        if: ${{ hashFiles('incoming/DRY_RUN') == '' }}
         env: { A: '${{ steps.files.outputs.app }}', V: '${{ steps.files.outputs.version }}', R: '${{ github.repository }}', B: '${{ github.ref_name }}' }
         run: |
           base="https://github.com/$R/releases/download/$A-v$V"
