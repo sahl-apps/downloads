@@ -16,3 +16,10 @@ Push a branch `incoming/<app>` containing `incoming/release.json` and the files 
 ```
 Files go in as `incoming/windows.part00`, `incoming/windows.part01`, … `incoming/android.part00`.
 The workflow joins and verifies them, creates the release `my-app-v1.0.0`, then updates `apps/my-app/version.json`.
+
+## Content updates
+
+`apps/<app>/content/` holds an app's published content, separate from its installers:
+`content.json` + `content.sig` is the latest version; `history/vN.json` + `.sig` keeps every version for good;
+`index.json` lists them. The apps accept content only if its Ed25519 signature matches the key built into them,
+so nothing in this public repo can change what users see. Publishing is done from the app's developer edition.
