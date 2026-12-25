@@ -1,0 +1,49 @@
+# Public store repo: finished installers only, for several apps. Each app's code stays in its own private repo.
+# A push to an "incoming/<app>" branch (made by that app's scripts/publish-update.sh) becomes a release tagged
+# <app>-v<version>, and only after its files are up is apps/<app>/version.json updated, so apps never see a
+# version whose files are missing. Installers above 100 MB arrive in parts and are joined and verified here.
+name: Publish update
+
+on:
+  push:
+    branches: ['incoming/**']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: incoming }
+      - name: Assemble and verify the files
+        id: files
+        run: |
+          A=$(jq -r .app incoming/release.json); V=$(jq -r .version incoming/release.json)
+          echo "app=$A" >> "$GITHUB_OUTPUT"; echo "version=$V" >> "$GITHUB_OUTPUT"
+          mkdir out
+          # each platform: parts are joined back into one file, then checked against its fingerprint
+          for k in $(jq -r '.files | keys[]' incoming/release.json); do
+            name=$(jq -r ".files.$k.name" incoming/release.json)
+            cat incoming/$k.part* > "out/$name"
+            echo "$(jq -r ".files.$k.sha256" incoming/release.json)  out/$name" | sha256sum -c -
+          done
+      - name: Create the release
+        env: { GH_TOKEN: '${{ github.token }}', A: '${{ steps.files.outputs.app }}', V: '${{ steps.files.outputs.version }}' }
+        run: |
+          jq -r '.notes.ar | map("• " + .) | join("\n")' incoming/release.json > notes.md
+          gh release delete "$A-v$V" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$A-v$V" out/* --title "$(jq -r .title incoming/release.json) $V" --notes-file notes.md --latest=false --target main
+      - name: Point the apps to the new version
+        env: { A: '${{ steps.files.outputs.app }}', V: '${{ steps.files.outputs.version }}', R: '${{ github.repository }}', B: '${{ github.ref_name }}' }
+        run: |
+          base="https://github.com/$R/releases/download/$A-v$V"
+          jq --arg base "$base" --arg d "$(date -u +%FT%TZ)" \
+            '{app, title, version, date: $d, notes} + (.files | with_entries(.value = {url: ($base + "/" + .value.name), sha256: .value.sha256}))' \
+            incoming/release.json > /tmp/version.json
+          git fetch origin main && git checkout main
+          mkdir -p "apps/$A" && cp /tmp/version.json "apps/$A/version.json"
+          git config user.name "Release bot" && git config user.email "actions@users.noreply.github.com"
+          git add "apps/$A/version.json" && git commit -m "$A $V" && git push origin main
+          git push origin --delete "$B"
