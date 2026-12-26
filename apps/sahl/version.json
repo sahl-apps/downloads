@@ -1,26 +1,28 @@
 {
   "app": "sahl",
   "title": "سَهْل",
-  "version": "1.4.2",
-  "date": "2026-12-26T09:43:53Z",
+  "version": "1.4.4",
+  "date": "2026-12-26T22:39:40Z",
   "notes": {
     "ar": [
-      "معاني الكلمات: اضغط على الكلمة المنقّطة أو قف عليها بالماوس يظهرلك معناها",
-      "البحث في الآيات والأحاديث بس، و«المصادر» و«الشرح والتدبر» بيدخلوا لما تفعّلهم",
-      "كلمات البحث متعلّم عليها جوه النتايج"
+      "151 حديث وآية جديدة، وتصنيف جديد «المعجزات»",
+      "تصحيح نصوص وإزالة المكرر",
+      "معاني كلمات أكتر: اضغط على الكلمة المنقّطة يظهرلك معناها",
+      "«بلّغوا عنّي ولو آية» تحت البحث"
     ],
     "en": [
-      "Word meanings: tap or hover a dotted word to see its meaning",
-      "Search covers verses and hadith; turn on Sources or Notes to include them",
-      "Searched words are highlighted in results"
+      "151 new hadith and verses, and a new topic: Miracles",
+      "Text corrections and duplicates removed",
+      "More word meanings: tap a dotted word to see its meaning",
+      "«Convey from me, even one verse» under the search bar"
     ]
   },
   "windows": {
-    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.2/Sahl-Setup-1.4.2.exe",
-    "sha256": "c1dcf30278d40adeb47de098954696bd9c8d475017453bdeb8a86739b54521c5"
+    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.4/Sahl-Setup-1.4.4.exe",
+    "sha256": "d3f454df87801456428f56f71a1fa055b3b83ada4a0c1b763ed5cf6deaae5bb1"
   },
   "android": {
-    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.2/Sahl-Android-1.4.2.apk",
-    "sha256": "13997139e773dec730879d374f500e0e7fb47b0248f337a2957b34415bc11098"
+    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.4/Sahl-Android-1.4.4.apk",
+    "sha256": "c22c3c255983679b336562c62efc0560dd2d504385fb415815012867054a4dc5"
   }
 }
