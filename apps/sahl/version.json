@@ -1,28 +1,22 @@
 {
   "app": "sahl",
   "title": "سَهْل",
-  "version": "1.4.4",
-  "date": "2026-12-26T22:39:40Z",
+  "version": "1.4.5",
+  "date": "2026-12-26T22:47:05Z",
   "notes": {
     "ar": [
-      "151 حديث وآية جديدة، وتصنيف جديد «المعجزات»",
-      "تصحيح نصوص وإزالة المكرر",
-      "معاني كلمات أكتر: اضغط على الكلمة المنقّطة يظهرلك معناها",
-      "«بلّغوا عنّي ولو آية» تحت البحث"
+      "رجوع شرح حديث «إن العبد ليتكلم بالكلمة»"
     ],
     "en": [
-      "151 new hadith and verses, and a new topic: Miracles",
-      "Text corrections and duplicates removed",
-      "More word meanings: tap a dotted word to see its meaning",
-      "«Convey from me, even one verse» under the search bar"
+      "Restored the note on the hadith «إن العبد ليتكلم بالكلمة»"
     ]
   },
   "windows": {
-    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.4/Sahl-Setup-1.4.4.exe",
-    "sha256": "d3f454df87801456428f56f71a1fa055b3b83ada4a0c1b763ed5cf6deaae5bb1"
+    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.5/Sahl-Setup-1.4.5.exe",
+    "sha256": "0791e93090e075dc5523e6c117f76bfba007258b96f4b5041416386faa950726"
   },
   "android": {
-    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.4/Sahl-Android-1.4.4.apk",
-    "sha256": "c22c3c255983679b336562c62efc0560dd2d504385fb415815012867054a4dc5"
+    "url": "https://github.com/sahl-apps/downloads/releases/download/sahl-v1.4.5/Sahl-Android-1.4.5.apk",
+    "sha256": "2419810c058a4d797355a8c54aed0fe3ce3be3128b0e439ab391bfcc7d847953"
   }
 }
